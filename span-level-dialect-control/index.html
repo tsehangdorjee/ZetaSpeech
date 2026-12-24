@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZetaSpeech-SLDC: Cross-Lingual Voice Cloning and Code-Switched Speech Synthesis for Three Tibetan Dialects, Mandarin, and English</title>
+<title>ZetaSpeech-SLDC: Code-Switched Speech Synthesis and Cross-Lingual Voice Cloning for Three Tibetan Dialects</title>
 <link rel="stylesheet" href="css/bootstrap.min.css">
 <style>
 main{margin:4rem 0}li{margin-bottom:.5rem;margin-left:.7em}
@@ -13,15 +13,15 @@ tr:target{background-color:#fff3cd}tr[id]{scroll-margin-top:1.2rem}
 </style></head><body><div class="container"><main><article>
 <section class="container pt-5 mt-5 shadow-lg p-5 mb-5 bg-white rounded">
 <div class="text-center">
-<h2>ZetaSpeech-SLDC: Cross-Lingual Voice Cloning and Code-Switched Speech Synthesis for Three Tibetan Dialects, Mandarin, and English</h2>
+<h2>ZetaSpeech-SLDC: Code-Switched Speech Synthesis and Cross-Lingual Voice Cloning for Three Tibetan Dialects</h2>
 <span>[Paper in preparation]</span>
 <p class="fst-italic mt-4 mb-2">ZetaAudioLLM Team</p>
 <p><b>State Key Laboratory of Tibetan Intelligence, Qinghai Normal University</b></p>
 </div>
-<div id="abstract"><p><b>Abstract</b> A voice cloning system can preserve the sound of a speaker's voice while losing words when the target language differs from the prompt language. We present <b>ZetaSpeech-SLDC</b>, a CosyVoice 3 adaptation for Amdo, Ü-Tsang, and Kham Tibetan, Mandarin, and English. We fine-tune the speech language model on 453,641 pairs, combining authentic recordings with converted prompts and targets. Paired delimiters specify the requested dialect of each Tibetan passage.</p>
-<p>We compare ZetaSpeech-SLDC with ZetaSpeech and dots.tts Base-Full under 150 matched conditions. With Mandarin or English prompts, automatic transcription yielded Tibetan letter error rates of 8.59%, 16.87%, and 17.59%, respectively. Across Tibetan dialects, Base-Full had the lowest error rate. In 54 additional conditions with paired Mandarin and English prompts from three development speakers, letter error rates for ZetaSpeech-SLDC, ZetaSpeech, and Base-Full were 10.09%, 11.08%, and 12.34%, with substantial variation across speakers.</p>
-<p>On five trilingual texts with one requested Tibetan dialect, ZetaSpeech-SLDC had the lowest mixed error rate on every text. For texts with two Tibetan passages, its pooled rate was 17.07%, compared with 61.62% and 30.81% for the baselines. Two speaker encoders disagreed on voice similarity in this setting.</p>
-<p>In a separate checkpoint comparison, one listener reported inconsistent pronunciation when the requested dialect changed within a sentence, particularly for Amdo.</p></div>
+<div id="abstract"><p><b>Abstract</b> When Tibetan recurs in a multilingual sentence, a voice cloning system must resume the requested pronunciation while preserving the words and the speaker's voice. We present <b>ZetaSpeech-SLDC</b>, a CosyVoice 3 adaptation for Amdo, Ü-Tsang, and Kham Tibetan, Mandarin, and English.</p>
+<p>Each Tibetan passage carries its own dialect markers. We use converted recordings both as synthesis targets and as voice prompts, pairing converted Mandarin or English prompts with authentic Tibetan targets.</p>
+<p>We compare three systems on 150 matched conditions and repeat the content evaluation on 60 new texts with the original prompts. On ten new trilingual texts with two passages in the same Tibetan dialect, automatic transcription yielded mixed error rates of 22.09% for ZetaSpeech-SLDC, 42.57% for dots.tts Base-Full, and 73.90% for ZetaSpeech. Base-Full had the lowest error rates on both bilingual sets. Across all 40 new mixed texts, the estimated advantage over Base-Full was uncertain.</p>
+<p>In a separate comparison with paired Mandarin and English prompts, the reduction in Tibetan letter errors depended on which of three speakers supplied the prompt. Two speaker encoders disagreed on voice similarity for repeated Tibetan passages. A listener also reported inconsistent pronunciation when the requested Tibetan dialect changed within a sentence.</p></div>
 <b>Contents</b><ul><li><a href="#cross_lingual">Cross-lingual In-context Generation</a></li><li><a href="#cross_dialect">Cross-dialect In-context Generation</a></li><li><a href="#classic">Single-Dialect Code-Switching with Mandarin First (ZetaSpeech-SLDC)</a></li><li><a href="#reverse">Single-Dialect Code-Switching with English First (ZetaSpeech-SLDC)</a></li><li><a href="#adjacent">Exploratory Switching Between Tibetan Dialects (ZetaSpeech-SLDC)</a></li></ul></section>
 <section class="container pt-5 mt-5 shadow-lg p-5 mb-5 bg-white rounded">
 <h2 id="cross_lingual" class="text-center">Cross-lingual In-context Generation</h2>
